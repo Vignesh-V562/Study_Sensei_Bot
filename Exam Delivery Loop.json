@@ -1,0 +1,582 @@
+{
+  "name": "Exam Delivery Loop",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1040,
+        -320
+      ],
+      "id": "eb4c7c78-f92a-4b0c-92ec-465d740582e5",
+      "name": "Exam Delivery Loop"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "getAll",
+        "tableId": "quiz_state",
+        "returnAll": true,
+        "matchType": "allFilters"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -896,
+        -320
+      ],
+      "id": "0d2952e5-86d8-4b9d-998f-d3eb709bea35",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "448b4128-46a1-42ad-87c2-117a3d63989d",
+              "leftValue": "={{ $json.exam_queue.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -736,
+        -320
+      ],
+      "id": "da7a516a-c31a-4c99-a0d1-1e4dd5d34cf9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const queue = $input.first().json.exam_queue;\n\nconst currentQuestion = queue[0];\n\nconst remainingQueue = queue.slice(1);\n\nreturn {\n  json: {\n    chat_id: $input.first().json.chat_id,\n    question_id:currentQuestion.id,\n    question_text: currentQuestion.question, \n    options: currentQuestion.options,\n    score:currentQuestion.Score,\n    correct_index: currentQuestion.correct_index,\n    remaining_queue: remainingQueue\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -528,
+        -416
+      ],
+      "id": "eec283b1-e8fb-4e9e-a66f-086b60ef7329",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=📝 <b>Question {{ 10 -  $json.exam_queue.length}} / 10</b>\n\n<b>{{ $json.current_question }}</b>\n<b>Score for this question: {{ $json.score }}</b>\n👇 <i>Select your answer:</i>\nA) {{ $('Code in JavaScript').item.json.options[0] }}\nB) {{ $('Code in JavaScript').item.json.options[1] }}\nC) {{ $('Code in JavaScript').item.json.options[2] }}\nD) {{ $('Code in JavaScript').item.json.options[3] }}\n",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "A",
+                    "additionalFields": {
+                      "callback_data": "0"
+                    }
+                  },
+                  {
+                    "text": "B",
+                    "additionalFields": {
+                      "callback_data": "1"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "C",
+                    "additionalFields": {
+                      "callback_data": "2"
+                    }
+                  },
+                  {
+                    "text": "D",
+                    "additionalFields": {
+                      "callback_data": "3"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        -400
+      ],
+      "id": "25c1417b-4ca5-402d-b39f-c620c7dce7dc",
+      "name": "Send a text message",
+      "webhookId": "4dfb76cc-74e6-4a82-b5e3-76331152e4af",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=🎓 <b>Exam Submitted!</b>  You have completed all 10 questions. The system is now calculating your final score and generating your performance report...  <i>Please wait a moment.</i>",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        -224
+      ],
+      "id": "4148613c-80d9-4517-ab3c-8ef292ddb3d5",
+      "name": "Exam submitted",
+      "webhookId": "a2ea6d26-4ba8-48c3-b4e2-3de49239cdbe",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "getAll",
+        "tableId": "quiz_state",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Get many rows').item.json.chat_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -224
+      ],
+      "id": "1b4c5cf3-7573-4ea2-94d4-532be85f02f6",
+      "name": "Get Answers",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first().json;\nconst answers = state.user_answers || [];\n\nlet earnedScore = 0;\nlet maxPossibleScore = 0;\nlet correctCount = 0;\nlet wrongCount = 0;\nlet Totalquestion = 0;\n\n// Loop through every answer\nanswers.forEach(answer => {\n  \n  const questionWeight = answer.score || 1;\n  \n  // 1. Calculate Max Possible Score\n  maxPossibleScore += questionWeight;\n  Totalquestion += 1\n\n  // 2. Add or Subtract based on correctness\n  if (answer.is_correct === true) {\n    earnedScore += questionWeight;\n    correctCount++;\n  } else {\n    // ⚠️ NEGATIVE MARKING: Deduct 50% of the question's weight\n    earnedScore -= (questionWeight * 0.5);\n    wrongCount++;\n  }\n});\n\nearnedScore = Math.max(0, earnedScore); \n\n// 4. Calculate Percentage\nconst percentage = maxPossibleScore > 0 ? Math.round((earnedScore / maxPossibleScore) * 100) : 0;\n\n// 5. Determine Pass/Fail (Threshold 60%)\nconst passed = percentage >= 60;\n\nreturn {\n  json: {\n    chat_id: state.chat_id,\n    final_score: earnedScore,\n    max_score: maxPossibleScore,\n    Totalquestion:Totalquestion,\n    correct_answers: correctCount,\n    wrong_answers: wrongCount,\n    percentage: percentage,\n    passed: passed,\n    summary: passed ? \"🎉 Passed\" : \"⚠️ Needs Improvement\"\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -112,
+        -224
+      ],
+      "id": "8a8c0514-c04a-4a6d-b0e2-4d9360fa8de8",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "update",
+        "tableId": "quiz_state",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.chat_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "exam_queue",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.remaining_queue }}"
+            },
+            {
+              "fieldId": "current_question",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.question_text }}"
+            },
+            {
+              "fieldId": "correct_answer",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.options[$('Code in JavaScript').item.json.correct_index] }}"
+            },
+            {
+              "fieldId": "correct_answer_index",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.correct_index }}"
+            },
+            {
+              "fieldId": "mode",
+              "fieldValue": "exam"
+            },
+            {
+              "fieldId": "score",
+              "fieldValue": "={{ $('Code in JavaScript').item.json.score }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -400
+      ],
+      "id": "fc3c487d-47e3-49aa-8d79-b41bd2ce995f",
+      "name": "Update a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bc25bad3-218e-494c-bab5-3f3df190b37b",
+              "leftValue": "={{ $json.question_id }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -384,
+        -416
+      ],
+      "id": "dcac5e77-242b-4e87-8143-ba1646a1e802",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "update",
+        "tableId": "quiz_state",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.chat_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "user_answers",
+              "fieldValue": "={{ [] }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -528
+      ],
+      "id": "200baf57-346c-4f2b-b682-dc834a6ba930",
+      "name": "Clear Answer State",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=🎓 <b>Exam Results</b> \n-------------------------------- \n<b>Status:</b> {{ $json.summary }} \n<b>Score:</b> {{ $json.final_score }} / {{ $json.max_score }} ({{ $json.percentage }}%) \n<b>Correct Answers:</b> {{ $json.correct_answers }} /{{ $json.Totalquestion }}  \n------------------------------------\n<i>Type /stats to see your full history.</i>",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        -224
+      ],
+      "id": "932c9b15-4a9e-4c0b-b38e-a54f14184555",
+      "name": "Send a text message1",
+      "webhookId": "6a933b54-aaa3-4d0d-a5d6-55348dcb7687",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "tableId": "exam_logs",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "chat_id",
+              "fieldValue": "={{ $json.chat_id }}"
+            },
+            {
+              "fieldId": "score",
+              "fieldValue": "={{ $json.final_score }}"
+            },
+            {
+              "fieldId": "total_marks",
+              "fieldValue": "={{ $json.max_score }}"
+            },
+            {
+              "fieldId": "is_passed",
+              "fieldValue": "={{ $json.passed }}"
+            },
+            {
+              "fieldId": "percentage",
+              "fieldValue": "={{ $json.percentage }}"
+            },
+            {
+              "fieldId": "correct_answer",
+              "fieldValue": "={{ $json.correct_answers }}"
+            },
+            {
+              "fieldId": "wrong_answers",
+              "fieldValue": "={{ $json.wrong_answers }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -224
+      ],
+      "id": "b4806be9-6701-4a10-9f36-a707c02851bc",
+      "name": "Update Exam Logs",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Exam Delivery Loop": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Exam submitted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "Exam submitted": {
+      "main": [
+        [
+          {
+            "node": "Get Answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Answers": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a row": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Clear Answer State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Answer State": {
+      "main": [
+        [
+          {
+            "node": "Update a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Update Exam Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Exam Logs": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d655cc38-2784-47d7-9d43-01a4aadfdcca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2cfe68c0d6a59e37511f09211ec0ee07fb05819e287d0266132e8c6e518be237"
+  },
+  "id": "bA8FVt5vx0iwsIXV",
+  "tags": []
+}

@@ -1,0 +1,2248 @@
+{
+  "name": "StudySensei",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "id": "431eb9c3-44b8-4016-933a-3628020e2ade",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        240
+      ],
+      "webhookId": "5255708a-001b-40d8-8791-7372734049f1",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "=/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3797b473-39e6-420e-a40f-a36980bba0bc"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/quiz",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "96829b7f-47e9-4782-8155-e848e68cb15e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Quiz"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/exam",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5eba7170-6e55-4e6c-9e75-13faa7bb8fc6"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Exam"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.document ? 'true' : ($json.audio || $json.voice ? 'true' : 'false') }}",
+                    "rightValue": "true",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ae78dbcd-4c9b-4283-8faf-6b095ca77890"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "File"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "802da854-6aa8-4655-8803-0da36e807576",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/stats",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Stats"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "88cb2c07-d6d4-4822-8c03-a0a4959815fb",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Grader"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "id": "4df32296-057e-4896-bd16-091b00e43760",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "AI Tutor"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f5b3f1a8-300d-48f7-b8fc-edf8b08dad7b",
+      "name": "Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        -256,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "=👋 **Welcome to Study AI!**\n\nI can help you learn faster.\n\n📂 **Upload** a PDF or Audio lecture to get notes.\n🧠 **Type** `/quiz` to test your knowledge.\n⏱️ **Type** `/exam` for a timed test.\n💬 **Reply** to any message to ask doubts.",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "8358b904-437b-4e22-949f-1dc06683867d",
+      "name": "Send Welcome",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        -368
+      ],
+      "webhookId": "44969be7-ab3a-49e9-a40f-618a30716164",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "id": "3df37751-e5af-455b-a271-5afcc4b356ee",
+      "name": "Download File",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        240
+      ],
+      "webhookId": "bd0d31e3-07e0-4766-a47f-75d618e4ce8b",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "prompt": "=You are an expert Academic Tutor and Curriculum Designer. I will provide you with a raw study text. Your task is to structure this into a clean Notion study page and extract data for an adaptive learning algorithm.\n\n\n\nHere is the document text:\n\n\"\"\"\n\n{{ $json.text }}\n\n\"\"\"\n\n\n\n### INSTRUCTIONS\n\n\n\n1. **Analyze the Content:** Identify the core subject, main topic, and specific sub-concepts.\n\n2. **Generate Metadata:** Determine the best \"Topic Title\" and a broad \"Subject Category\" (e.g., Web Development, Mathematics, Physics, History).\n\n3. **Create Smart Notes (Markdown):** Generate a comprehensive study guide formatted in clean Markdown. This will be pasted directly into a student's notebook.\n\n   - Use `##` for section headers.\n\n   - Use `**bold**` for key terms.\n\n   - **Structure:**\n\n     - **Summary:** A 3-sentence executive summary.\n\n     - **Key Takeaways:** Bullet points of the most critical facts.\n\n     - **Definitions:** Explanations of technical jargon.\n\n     - **Detailed Analysis:** The main content broken into sections.\n\n     - **Examples/Code:** If applicable.\n\n4. **Extract Concepts (The Brain):** Identify 10-15 distinct, testable concepts (sub-topics) found in the text.\n\n   - **Avoid** generic terms like \"Introduction\" or \"Conclusion\".\n\n   - **Select** granular, testable units (e.g., instead of \"React\", use \"useEffect Hook\" or \"Virtual DOM\").\n\n   - **Determine Weakness Potential:** If a concept is complex, abstract, or typically hard for students, mark `is_weak_area` as `true`. If it is basic/trivial, mark it as `false`.\n\n\n\n### OUTPUT FORMAT\n\n\n\n### OUTPUT FORMAT\nYou must strictly output valid JSON. Do not include any explanations or markdown. \nYour output must look exactly like this example:\n\n{\n  \"topic_title\": \"The Title of the Topic\",\n  \"subject_category\": \"Computer Science\",\n  \"markdown_content\": \"# Heading\\n## Subheading\\n* Bullet point notes...\",\n  \"concepts_list\": [\n    {\n      \"concept_name\": \"Variable Scope\",\n      \"is_weak_area\": true\n    },\n    {\n      \"concept_name\": \"For Loops\",\n      \"is_weak_area\": false\n    }\n  ]\n}"
+      },
+      "id": "2d550354-dd80-4ed5-80bf-757de422be26",
+      "name": "Gemini Processor",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1,
+      "position": [
+        512,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "tableId": "study_materials",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "chat_id",
+              "fieldValue": "={{ $('Telegram Trigger').item.json.message.chat.id }}"
+            },
+            {
+              "fieldId": "=topic_name",
+              "fieldValue": "={{ $('Code in JavaScript5').item.json.topic_title }}"
+            },
+            {
+              "fieldId": "subject",
+              "fieldValue": "={{ $('Code in JavaScript5').item.json.subject_category }}"
+            },
+            {
+              "fieldId": "notion_page_id",
+              "fieldValue": "={{ $('Create a database page').item.json.id }}"
+            },
+            {
+              "fieldId": "notion_url",
+              "fieldValue": "={{ $('Create a database page').item.json.url }}"
+            }
+          ]
+        }
+      },
+      "id": "4a28a719-df3b-48d0-911a-a86e3bf59a0e",
+      "name": "Save to Supabase",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        96
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=✅ **Notes Created!**\n\nI've analyzed your file and created study notes in Notion.\n\n🔗 [View Notes]({{ $json.notion_url }})\n\nI've also identified some complex topics:{{ $json.weaknesses }}.\n\nType `/quiz` to practice these!",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "14073b1c-a09a-43ba-8851-48d6115f199e",
+      "name": "Send Notes Link",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [
+        1872,
+        128
+      ],
+      "webhookId": "3409aa60-7c65-49c2-b62b-0c43b73832e0",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "prompt": "=You are a strict academic examiner.\nTarget Concept: \"{{ $json.concept_name }}\"\nMastery Level: {{ $json.mastery_level }} / 5.\n\n### INSTRUCTIONS\nGenerate ONE multiple-choice question (MCQ) for this concept.\n- Level 0-1: Focus on definitions/misconceptions.\n- Level 2-3: Focus on implementation/how-it-works.\n- Level 4-5: Focus on edge cases/optimization.\n- Attach a Score for this question between (0 to 20) to get added he/she correctly answered for this question\n- Do not repeat the same question again and again\n### OUTPUT FORMAT\nYou must output valid JSON only.\nDo not use markdown formatting.\nStructure:\n{\n  \"question_text\": \"...\",\n  \"options\": [\"A\", \"B\", \"C\", \"D\"],\n  \"correct_option_index\": 0,\n  \"score\": n\n  \"explanation\": \"...\"\n}"
+      },
+      "id": "718216f0-6145-4dfa-9cd2-569acb91e125",
+      "name": "Generate Quiz",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1,
+      "position": [
+        368,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message ? $('Telegram Trigger').item.json.message.chat.id : $('Telegram Trigger').item.json.callback_query.message.chat.id }}",
+        "text": "=🧠 <b>Quiz Topic:</b> {{ $('HTTP Request1').item.json.concept_name }}\n\n<b>{{ $('Code in JavaScript1').item.json.question_text.replace(/</g, '&lt;').replace(/>/g, '&gt;') }}</b>\n\n👇 <i>Choose your answer:</i>\n\nA) {{ $('Code in JavaScript1').item.json.options[0].replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nB) {{ $('Code in JavaScript1').item.json.options[1].replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nC) {{ $('Code in JavaScript1').item.json.options[2].replace(/</g, '&lt;').replace(/>/g, '&gt;') }}\nD) {{ $('Code in JavaScript1').item.json.options[3].replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "A",
+                    "additionalFields": {
+                      "callback_data": "0"
+                    }
+                  },
+                  {
+                    "text": "B",
+                    "additionalFields": {
+                      "callback_data": "1"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "C",
+                    "additionalFields": {
+                      "callback_data": "2"
+                    }
+                  },
+                  {
+                    "text": "D",
+                    "additionalFields": {
+                      "callback_data": "3"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "0ddd692f-7cc5-4394-857a-55dabe300039",
+      "name": "Send Quiz",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        -176
+      ],
+      "webhookId": "0ad718ec-9b2b-4ef7-b92c-99d2c35ad93e",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "=data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        240
+      ],
+      "id": "f0b01c1e-e9b8-4d9c-b444-fbbc51bfaaae",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "2c0157e6-cf53-800d-b028-dc722bf30bd9",
+          "mode": "list",
+          "cachedResultName": "Study Notes",
+          "cachedResultUrl": "https://www.notion.so/2c0157e6cf53800db028dc722bf30bd9"
+        },
+        "title": "={{ $json.topic_title }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Overall Mastery|number"
+            },
+            {
+              "key": "Status|status",
+              "statusValue": "New"
+            },
+            {
+              "key": "Subject|rich_text",
+              "textContent": "={{ $json.subject_category }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        240
+      ],
+      "id": "6b09b321-39f8-400b-97c5-ec44c76d95c9",
+      "name": "Create a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "kybcsoGKDH2MMIfr",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const md = $('Code in JavaScript5').first().json.markdown_content;\n\nif (!md) {\n  throw new Error(\"❌ Markdown content not found. Check the output of the 'Gemini Processor' node.\");\n}\nconst lines = md.split(\"\\n\");\nconst blocks = [];\n\n// --- HELPER FUNCTION: PARSE BOLD TEXT ---\n// Converts \"This is **bold** text\" into Notion's rich_text format\nfunction parseRichText(text) {\n  // 1. Split by the bold delimiter\n  const parts = text.split(\"**\");\n  \n  return parts.map((part, index) => {\n    // If the string starts with **, the split puts empty string first. \n    // Generally, odd indices (1, 3, 5...) are the ones that were inside ** **\n    const isBold = index % 2 === 1; \n\n    if (!part) return null; // Skip empty splits\n\n    return {\n      type: \"text\",\n      text: { content: part },\n      annotations: { bold: isBold }\n    };\n  }).filter(Boolean); // Remove null entries\n}\n\n// --- MAIN LOOP ---\nfor (let line of lines) {\n  line = line.trim();\n  if (line === \"\") continue;\n\n  // 1. HEADINGS (#, ##, ###)\n  if (line.startsWith(\"# \")) {\n    blocks.push({\n      object: \"block\",\n      type: \"heading_1\",\n      heading_1: { rich_text: parseRichText(line.replace(\"# \", \"\")) }\n    });\n  } \n  else if (line.startsWith(\"## \")) {\n    blocks.push({\n      object: \"block\",\n      type: \"heading_2\",\n      heading_2: { rich_text: parseRichText(line.replace(\"## \", \"\")) }\n    });\n  } \n  else if (line.startsWith(\"### \")) {\n    blocks.push({\n      object: \"block\",\n      type: \"heading_3\",\n      heading_3: { rich_text: parseRichText(line.replace(\"### \", \"\")) }\n    });\n  } \n  // 2. BULLET POINTS (Check for both \"- \" and \"* \")\n  else if (line.startsWith(\"- \") || line.startsWith(\"* \")) {\n    // Remove the marker (* or -) and trim whitespace\n    const cleanLine = line.substring(2).trim(); \n    blocks.push({\n      object: \"block\",\n      type: \"bulleted_list_item\",\n      bulleted_list_item: { rich_text: parseRichText(cleanLine) }\n    });\n  } \n  // 3. PARAGRAPHS (Default)\n  else {\n    blocks.push({\n      object: \"block\",\n      type: \"paragraph\",\n      paragraph: { rich_text: parseRichText(line) }\n    });\n  }\n}\n\nreturn { blocks };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        240
+      ],
+      "id": "778f0f1a-1c29-4daf-90e5-f334d25f0622",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.notion.com/v1/blocks/{{ $('Create a database page').item.json.id }}/children",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"children\": {{ JSON.stringify($json.blocks_batch)}}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1728,
+        256
+      ],
+      "id": "7f0f9358-a3e6-43bb-85eb-6db2fa5faaf7",
+      "name": "HTTP Request",
+      "credentials": {
+        "notionApi": {
+          "id": "kybcsoGKDH2MMIfr",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "concepts_list",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        416
+      ],
+      "id": "a2a24196-9b3a-4475-a4e3-03d0a6bd9459",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bf4fd6cb-080a-4bf1-a11a-d46b2ab5a924",
+              "leftValue": "={{ $json.is_weak_area }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1184,
+        416
+      ],
+      "id": "789246aa-a39f-41ce-9e6c-ac57e3fab6e2",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "tableId": "study_concepts",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "chat_id",
+              "fieldValue": "={{ $json.chat_id }}"
+            },
+            {
+              "fieldId": "material_id",
+              "fieldValue": "={{ $json.id }}"
+            },
+            {
+              "fieldId": "concept_name",
+              "fieldValue": "={{ $json.concept_name }}"
+            },
+            {
+              "fieldId": "is_weak_area",
+              "fieldValue": "={{ $json.is_weak_area }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        432
+      ],
+      "id": "6ef06e1a-fd66-496b-b167-ae6618164efe",
+      "name": "Create a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1440,
+        432
+      ],
+      "id": "46255dfb-44cf-4858-bbb0-203831513494",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "url": "https://vgfznmmlwmisxdnhtblo.supabase.co/rest/v1/study_concepts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={\n  \"select\": \"*\",\n  \"chat_id\": \"eq.{{ $('Telegram Trigger').item.json.message ? $('Telegram Trigger').item.json.message.chat.id : $('Telegram Trigger').item.json.callback_query.message.chat.id }}\",\n  \"order\": \"confidence_score.asc\",\n  \"limit\": \"1\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        240,
+        -176
+      ],
+      "id": "56e37967-4dc6-42dc-b1b1-641cedb3b458",
+      "name": "HTTP Request1",
+      "executeOnce": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "getAll",
+        "tableId": "quiz_state",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.callback_query.message.chat.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        240,
+        448
+      ],
+      "id": "0dee182d-3eb9-489c-95d1-11dac89cd3c5",
+      "name": "Retrieve quiz",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "getAll",
+        "tableId": "study_concepts",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.active_concept_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        560
+      ],
+      "id": "6275f236-4ccd-4995-8d29-a810fe96e517",
+      "name": "Retrieve Confidence score",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d87cd2d9-51ed-46a8-8a63-f2577d9938c2",
+              "leftValue": "={{ $('Retrieve quiz').item.json.correct_answer_index.toString() }}",
+              "rightValue": "={{ $('Telegram Trigger').item.json.callback_query.data }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        560
+      ],
+      "id": "967eac5b-31e3-4fd7-a6f9-37d29ebace67",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the raw text from the LLM\nconst rawText = $input.first().json.text;\n\n// Clean up markdown backticks (```json and ```)\nconst cleanText = rawText.replace(/```json/g, \"\").replace(/```/g, \"\").trim();\n\n// Parse it into real data\nreturn {\n  json: JSON.parse(cleanText)\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        -176
+      ],
+      "id": "8900482a-f0b0-4640-b4e4-720b570e4182",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "delete",
+        "tableId": "quiz_state",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Telegram Trigger').item.json.message ? $('Telegram Trigger').item.json.message.chat.id : $('Telegram Trigger').item.json.callback_query.message.chat.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        784,
+        -176
+      ],
+      "id": "0868e339-e554-406d-b753-02d39cf0a7ed",
+      "name": "Clear Older State",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "tableId": "quiz_state",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "chat_id",
+              "fieldValue": "={{ $('Telegram Trigger').item.json.message ? $('Telegram Trigger').item.json.message.chat.id : $('Telegram Trigger').item.json.callback_query.message.chat.id }}"
+            },
+            {
+              "fieldId": "current_question",
+              "fieldValue": "={{ $('Code in JavaScript1').item.json.question_text }}"
+            },
+            {
+              "fieldId": "correct_answer",
+              "fieldValue": "={{$('Code in JavaScript1').item.json.options[$('Code in JavaScript1').item.json.correct_option_index] }}"
+            },
+            {
+              "fieldId": "mode",
+              "fieldValue": "quiz"
+            },
+            {
+              "fieldId": "score",
+              "fieldValue": "={{ $('Code in JavaScript1').item.json.score }}"
+            },
+            {
+              "fieldId": "active_concept_id",
+              "fieldValue": "={{ $('HTTP Request1').item.json.id }}"
+            },
+            {
+              "fieldId": "correct_answer_index",
+              "fieldValue": "={{ $('Code in JavaScript1').item.json.correct_option_index }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        912,
+        -176
+      ],
+      "id": "8c0c55ed-d55a-4c97-9bc1-dce5681161ba",
+      "name": "New Quiz State",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "update",
+        "tableId": "study_concepts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Telegram Trigger').item.json.callback_query.message.chat.id }}"
+            },
+            {
+              "keyName": "concept_name",
+              "condition": "eq",
+              "keyValue": "={{ $json.concept_name }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "questions_left",
+              "fieldValue": "={{ $json.questions_left - 1}} "
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        544
+      ],
+      "id": "41dcb8d6-2036-4f2f-9adb-747add4b8c7b",
+      "name": "Update Question",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c94fd334-c1e6-4754-ba9f-647a53bfa2f0",
+              "leftValue": "={{ $json.questions_left }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        544
+      ],
+      "id": "b9aa0c83-c72e-4dad-94e0-70b16c3cf2dc",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.callback_query.message.chat.id }}",
+        "text": "=🎉 <b>Session Complete!</b> \nGreat job! You have finished your adaptive quiz loop.  \n📊 <b>Status Update:</b> Your mastery levels in the <code>{{ $('Retrieve Confidence score').item.json.concept_name }}</code> database have been updated based on your performance. \nYour Score Now is <code>{{ $('Reduce Score').item.json.confidence_score }}</code>.\n🤖 <i>The bot is ready for more.\n</i>Type <b>/quiz</b> anytime to start a new session targeting your remaining weak areas.",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1456,
+        560
+      ],
+      "id": "dd592cc1-0470-453f-bb11-a1e937af5b92",
+      "name": "Send a text message",
+      "webhookId": "2e89f465-61e9-4330-bed0-301634e59e3b",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "update",
+        "tableId": "study_concepts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Retrieve quiz').item.json.active_concept_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "confidence_score",
+              "fieldValue": "={{parseInt($(\"Retrieve Confidence score\").first().json.confidence_score) - parseInt($(\"Retrieve quiz\").first().json.score)  }}"
+            },
+            {
+              "fieldId": "mastery_level",
+              "fieldValue": "={{ Math.max(0, Math.floor( (parseInt($json.confidence_score) - 10) / 20 )) }}"
+            },
+            {
+              "fieldId": "is_weak_area",
+              "fieldValue": "={{ Math.floor( Math.max(0, parseInt($json.confidence_score) - 10) / 20 ) <= 3 }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        960,
+        704
+      ],
+      "id": "c8ada42d-b5eb-4a19-be5b-02c3302f3df8",
+      "name": "Reduce Score",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "study_concepts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Retrieve quiz').item.json.active_concept_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "confidence_score",
+              "fieldValue": "={{ parseInt($(\"Retrieve quiz\").first().json.score) + parseInt($(\"Retrieve Confidence score\").first().json.confidence_score) }}"
+            },
+            {
+              "fieldId": "mastery_level",
+              "fieldValue": "={{ Math.floor( (parseInt($('Retrieve Confidence score').item.json.mastery_level) + 15) / 20 ) }}"
+            },
+            {
+              "fieldId": "is_weak_area",
+              "fieldValue": "={{ Math.floor( (parseInt($json.confidence_score) + 15) / 20 ) <= 3}}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        960,
+        544
+      ],
+      "id": "db6f8940-2614-44a2-b3ca-1455c98455c0",
+      "name": "Update Score",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "getAll",
+        "tableId": "study_concepts",
+        "limit": 10,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.message.chat.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        240,
+        32
+      ],
+      "id": "ffc64ca2-6ca3-4aeb-a258-1342b22c8673",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "=confidence_score"
+            }
+          ]
+        },
+        "options": {
+          "disableDotNotation": false
+        }
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        464,
+        32
+      ],
+      "id": "cdeb6589-5836-4a66-bf51-2757b08d7400",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Strict and Wise university examiner. I will provide a list concept.\nGenerate a structured Exam Paper with exactly 10 questions (one for each concept if possible).\n\n### CONCEPTS:\n{{ $json.combined_topics }}\n\n## CONFIDENCE SCORE AND MASTERY LEVEL FOR EACH TOPIC MENTIONED ABOVE\nconfidence_score: {{ $json.Confidence }}\nMastery Level: {{ $json.masteryLevel }}\n\n### INSTRUCTIONS\n1. Create 10 Multiple Choice Questions.\n2. Mix the difficulty (some easy, some hard) based on the confidence score and mastery level.\n3. OUTPUT PURE JSON ARRAY. No markdown.\n4. Attach a score for each question in range of (1 to 10) based on the difficulty of the question to award the user they answered correctly.\n5. Do not keep answers in same Option again and again.because it's very easy to guess.\n6. Strict to the concepts and ask some tricky and hard questions.\n7. Give the score more accurately for each question.\n\n### JSON STRUCTURE\n[\n  {\n    \"id\": 1,\n    \"concept_id\": 123, (Map this from the input list)\n    \"question\": \"Question text...\",\n    \"options\": [\"A\", \"B\", \"C\", \"D\"],\n    \"correct_index\": 0,\n    \"Score\":n\n  },\n  { ... }\n]",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        736,
+        32
+      ],
+      "id": "c1a0d3f9-8afc-4133-8fec-19bbb5af81d3",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $input.first().json.text;\n\nconst jsonMatch = rawText.match(/\\[[\\s\\S]*\\]/);\n\nif (!jsonMatch) {\n  throw new Error(\"AI did not return a valid JSON Array. Output was: \" + rawText);\n}\n\nconst examQueue = JSON.parse(jsonMatch[0]);\n\nconst chatId = $('Telegram Trigger').first().json.message.chat.id;\n\nreturn {\n  json: {\n    exam_queue: examQueue,\n    chat_id: chatId\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        32
+      ],
+      "id": "2b4e5239-ca9e-455e-8684-e692a3b9c1c9",
+      "name": "Clean the Output"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "update",
+        "tableId": "quiz_state",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.chat_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "mode",
+              "fieldValue": "exam"
+            },
+            {
+              "fieldId": "exam_queue",
+              "fieldValue": "={{ $json.exam_queue }}"
+            },
+            {
+              "fieldId": "score",
+              "fieldValue": "=0"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        32
+      ],
+      "id": "d2a6bb78-e01f-42a4-ada8-bc12388b0c7a",
+      "name": "Update a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "llama-3.3-70b-versatile",
+          "mode": "list",
+          "cachedResultName": "llama-3.3-70b-versatile"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        912,
+        176
+      ],
+      "id": "17b2969c-8104-4422-8bff-b0ce2386c62e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "PlcE9ZA39J8pbUHD",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "bA8FVt5vx0iwsIXV",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/bA8FVt5vx0iwsIXV",
+          "cachedResultName": "Exam Delivery Loop"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1408,
+        32
+      ],
+      "id": "8160c2a9-593d-4fc6-bae5-00f0e827328c",
+      "name": "Call 'Exam Delivery Loop'"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.mode }}",
+                    "rightValue": "quiz",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "89f28d41-7141-4a2c-b9c6-e0685cd3f29d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Quiz"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8a653c14-858c-446e-b83f-adab8c0d2515",
+                    "leftValue": "={{ $json.mode }}",
+                    "rightValue": "exam",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Exam"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        496,
+        576
+      ],
+      "id": "46de4ed0-7b5d-411d-841e-83583ee4a65b",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $(\"Retrieve quiz\").first().json;\nconst userChoice = $('Telegram Trigger').first().json.callback_query.data;\nconst correctIndex = state.correct_answer_index; \nconst isCorrect = (userChoice.toString() === correctIndex.toString());\nlet score = $input.first().json.score || 0;  \nlet currentAnswers = state.user_answers || [];\n\ncurrentAnswers.push({\n  question_id: currentAnswers.length + 1, \n  is_correct: isCorrect,\n  user_choice: userChoice,\n  score: score\n});\n\nreturn {\n  json: {\n    chat_id: state.chat_id,\n    new_answers: currentAnswers,\n  }\n}; "
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        784
+      ],
+      "id": "8a139681-7cf2-493b-8890-0f3c4189b57f",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "update",
+        "tableId": "quiz_state",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.chat_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "user_answers",
+              "fieldValue": "={{ $json.new_answers }}"
+            },
+            {
+              "fieldId": "score",
+              "fieldValue": "0"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        832,
+        784
+      ],
+      "id": "a52c237c-e654-49dd-8ed0-cf068978dfeb",
+      "name": "Update a row1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "bA8FVt5vx0iwsIXV",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/bA8FVt5vx0iwsIXV",
+          "cachedResultName": "Exam Delivery Loop"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1088,
+        784
+      ],
+      "id": "ea4274c0-f617-46d8-aadb-3385d4a2fbe0",
+      "name": "Loop Back to Questions"
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "getAll",
+        "tableId": "exam_logs",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.message.chat.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        240,
+        768
+      ],
+      "id": "8040895f-0d7b-4d1b-ba56-8fab8cd2db38",
+      "name": "Get Exam logs",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "useCustomSchema": true,
+        "operation": "getAll",
+        "tableId": "study_concepts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chat_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.chat_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        400,
+        768
+      ],
+      "id": "ce76da94-153f-45a0-acfb-1b1b4081e65a",
+      "name": "Get Mastery Level",
+      "credentials": {
+        "supabaseApi": {
+          "id": "ETBsji6dmw5iJeAq",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const exams = $(\"Get Exam logs\").all().map(item => item.json);\nconst concepts = $(\"Get Mastery Level\").all().map(item => item.json);\n\nconst totalExams = exams.length;\nlet totalScore = 0;\nlet passedCount = 0;\n\nexams.forEach(exam => {\n  totalScore += (exam.percentage || 0);\n  if (exam.passed === true) passedCount++;\n});\n\nconst avgScore = totalExams > 0 ? Math.round(totalScore / totalExams) : 0;\nconst passRate = totalExams > 0 ? Math.round((passedCount / totalExams) * 100) : 0;\n\nconst sortedConcepts = concepts.sort((a, b) => a.confidence_score - b.confidence_score);\n\nconst weakest = sortedConcepts.length > 0 ? sortedConcepts[0].concept : \"N/A\";\nconst strongest = sortedConcepts.length > 0 ? sortedConcepts[sortedConcepts.length - 1].concept : \"N/A\";\nconst masteredCount = concepts.filter(c => c.confidence_score >= 80).length; \nconst chatId = exams.length > 0 ? exams[0].chat_id : concepts[0].chat_id;\n\nreturn {\n  json: {\n    chat_id: chatId,\n    total_exams: totalExams,\n    avg_score: avgScore,\n    pass_rate: passRate,\n    strongest_topic: strongest,\n    weakest_topic: weakest,\n    mastered_count: masteredCount,\n    total_concepts: concepts.length\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        976
+      ],
+      "id": "b10eeced-b7f1-4854-940b-9a20ab313623",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=📊 <b>Your Learning Profile</b> \n================================ \n      <b>Exam Performance</b>\n<b>Exams Taken:</b>{{ $json.total_exams }} \n<b>Avg Score:</b> {{ $json.avg_score }}% ✅ \n<b>Pass Rate:</b> {{ $json.pass_rate }}%  \n=================================\n<b>Knowledge Mastery</b>\n=================================\n🧠<b>Concepts Tracked:</b> {{ $json.total_concepts }} \n⭐<b>Mastered Topics:</b> {{ $json.mastered_count }}  \n💪<b>Strongest:</b> {{ $json.strongest_topic }} \n⚠️<b>Needs Work:</b> {{ $json.weakest_topic }} \n=================================\n<i>Keep pushing! Type /quiz to fix your weakest area.</i>",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        976
+      ],
+      "id": "b3fa1a4a-f90a-4988-b750-e94731496cf2",
+      "name": "Send a text message1",
+      "webhookId": "ae05f0d9-df40-4198-a571-2cee0ae0787b",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a friendly and encouraging AI Tutor for a university student.\n\nThe student has sent this message:\n\"{{ $json.message.text }}\"\n\nINSTRUCTIONS:\n1. If they ask a technical question, explain it simply with examples.\n2. If they are frustrated, encourage them.\n3. If they say \"Hi\", welcome them and suggest typing /quiz or /exam to start studying.\n4. Keep answers concise (under 150 words) and easy to read on a phone.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        240,
+        1008
+      ],
+      "id": "70b728a0-add1-4996-b821-4e9ebfb40f9e",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.safe_text }}",
+        "additionalFields": {
+          "parse_mode": "MarkdownV2"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        1136
+      ],
+      "id": "cd473918-9c9b-46e9-9907-8c972bd7f7c8",
+      "name": "Send a text message2",
+      "webhookId": "bf53d188-825b-4250-bdcf-0c95cda8c0d4",
+      "credentials": {
+        "telegramApi": {
+          "id": "xGCQjBor7mQbJo1C",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get the raw text from AI\nconst rawText = $input.first().json.text || \"\";\n\n// 2. Escape ALL special characters for MarkdownV2\n// This regex targets: _ * [ ] ( ) ~ > # + - = | { } . !\nconst safeText = rawText.replace(/[_*[\\]()~>#\\+\\-=|{}.!]/g, '\\\\$&');\n\nreturn {\n  json: {\n    // Return the cleaned text\n    safe_text: safeText,\n    // Pass through the chat_id so the next node can use it\n    chat_id: $input.item.json.chat_id\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        1136
+      ],
+      "id": "8932d0f3-c031-42ee-b2c6-1ed4527a2fb6",
+      "name": "Code in JavaScript4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst topicsList = items.map(item => item.json.concept_name).join(\", \");\n\nconst Confidence = items.map(item => item.json.confidence_score).join(\", \");\n\nconst masteryLevel = items.map(item => item.json.mastery_level).join(\", \");\n\nreturn {\n  json: {\n    combined_topics: topicsList,\n    Confidence: Confidence,\n    masteryLevel: masteryLevel\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        32
+      ],
+      "id": "1e081d54-36d0-43d6-8a3b-da78fd37bab1",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rawText = $input.item.json.text || \"{}\";\n\nconst cleanJson = rawText.replace(/```json/g, \"\").replace(/```/g, \"\").trim();\n\nlet parsedData = {};\n\ntry {\n  // 3. Attempt to parse the JSON\n  parsedData = JSON.parse(cleanJson);\n} catch (error) {\n  // If this fails, it means the AI is still outputting text or schema, not data.\n  throw new Error(\"❌ AI Response was not valid JSON Data. Raw output: \" + rawText);\n}\n\n// 4. Return the clean, structured data\nreturn {\n  json: {\n    topic_title: parsedData.topic_title || \"Untitled Topic\",\n    subject_category: parsedData.subject_category || \"General\",\n    markdown_content: parsedData.markdown_content || \"\",\n    \n    // Safety check: Ensure concepts_list is a real array\n    concepts_list: Array.isArray(parsedData.concepts_list) ? parsedData.concepts_list : []\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        240
+      ],
+      "id": "e9c88e7c-0d63-474f-a29c-11de6c18714b",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allBlocks = $('Code in JavaScript').first().json.blocks;\n\nconst pageId = $('Create a database page').first().json.id;\n\nconst batches = [];\n\nfor (let i = 0; i < allBlocks.length; i += 100) {\n  batches.push({\n    json: {\n      page_id: pageId,\n      blocks_batch: allBlocks.slice(i, i + 100)\n    }\n  });\n}\n\n// 4. Return multiple items (n8n will automatically loop the next node for each batch)\nreturn batches;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        240
+      ],
+      "id": "b3ed9947-4c4e-4776-bad0-a17bb15fc965",
+      "name": "Code in JavaScript6"
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1536,
+        240
+      ],
+      "id": "cb4741d6-d4ef-4679-b2e4-f036d2df9adb",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "llama-3.3-70b-versatile",
+          "mode": "list",
+          "cachedResultName": "llama-3.3-70b-versatile"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        -32
+      ],
+      "id": "16b5b579-3a72-401f-9ca6-8eb50cf76f2b",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "PlcE9ZA39J8pbUHD",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "llama-3.3-70b-versatile",
+          "mode": "list",
+          "cachedResultName": "llama-3.3-70b-versatile"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        400
+      ],
+      "id": "75ee447e-87f3-4f2b-8164-c4459ee15506",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "PlcE9ZA39J8pbUHD",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "llama-3.3-70b-versatile",
+          "mode": "list",
+          "cachedResultName": "llama-3.3-70b-versatile"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        1184
+      ],
+      "id": "6b832878-f457-4d52-a748-6c63fb6864ce",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "PlcE9ZA39J8pbUHD",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Router": {
+      "main": [
+        [
+          {
+            "node": "Send Welcome",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Exam logs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retrieve quiz",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Processor": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Supabase": {
+      "main": [
+        [
+          {
+            "node": "Send Notes Link",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Generate Quiz": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Gemini Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a database page": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        []
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Generate Quiz",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve quiz": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Confidence score": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Clear Older State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear Older State": {
+      "main": [
+        [
+          {
+            "node": "New Quiz State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Quiz State": {
+      "main": [
+        [
+          {
+            "node": "Send Quiz",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update Score",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reduce Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Question": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reduce Score": {
+      "main": [
+        [
+          {
+            "node": "Update Question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Score": {
+      "main": [
+        [
+          {
+            "node": "Update Question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Clean the Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean the Output": {
+      "main": [
+        [
+          {
+            "node": "Update a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a row": {
+      "main": [
+        [
+          {
+            "node": "Call 'Exam Delivery Loop'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Retrieve Confidence score",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Update a row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a row1": {
+      "main": [
+        [
+          {
+            "node": "Loop Back to Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Exam logs": {
+      "main": [
+        [
+          {
+            "node": "Get Mastery Level",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Mastery Level": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript4": {
+      "main": [
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript6": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Save to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Quiz",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Gemini Processor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7f43670d-9d9d-4c2b-951d-e32785f94996",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2cfe68c0d6a59e37511f09211ec0ee07fb05819e287d0266132e8c6e518be237"
+  },
+  "id": "XtpyQiQtphoab729",
+  "tags": []
+}
